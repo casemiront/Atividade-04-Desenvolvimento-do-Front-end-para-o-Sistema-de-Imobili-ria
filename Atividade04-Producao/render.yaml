@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: morada-lab04
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        value: neondb
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: SENHA_ADMIN
+        generateValue: true
+      - key: SENHA_ATENDENTE
+        generateValue: true
+      - key: SENHA_ANA
+        generateValue: true
+      - key: SENHA_BRUNO
+        generateValue: true
